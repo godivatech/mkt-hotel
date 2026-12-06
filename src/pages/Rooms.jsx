@@ -7,7 +7,7 @@ import { roomsData } from '../data/hotelData';
 
 export default function Rooms({ onOpenBooking }) {
   const [selectedTypes, setSelectedTypes] = useState(['all']);
-  const [maxPrice, setMaxPrice] = useState(10000);
+  const [maxPrice, setMaxPrice] = useState(15000);
   const [selectedAmenities, setSelectedAmenities] = useState([]);
   const [sortBy, setSortBy] = useState('recommended');
 
@@ -35,7 +35,7 @@ export default function Rooms({ onOpenBooking }) {
 
   const handleResetFilters = () => {
     setSelectedTypes(['all']);
-    setMaxPrice(10000);
+    setMaxPrice(15000);
     setSelectedAmenities([]);
     setSortBy('recommended');
   };
@@ -160,14 +160,14 @@ export default function Rooms({ onOpenBooking }) {
                 <div className="price-slider-wrap">
                   <input 
                     type="range" 
-                    min="3000" 
-                    max="10000" 
-                    step="250" 
+                    min="5000" 
+                    max="15000" 
+                    step="500" 
                     value={maxPrice} 
                     onChange={(e) => setMaxPrice(Number(e.target.value))}
                   />
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                    <span>₹3,000</span>
+                    <span>₹5,000</span>
                     <span style={{ fontWeight: 600, color: 'var(--primary)' }}>Up to ₹{maxPrice.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
